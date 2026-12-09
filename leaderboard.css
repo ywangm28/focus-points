@@ -1,0 +1,15 @@
+.friends { max-width: 780px; margin: 1.5rem auto; padding: 1.5rem; background: #fff; border: 1px solid #e2e4dc; border-radius: 1rem; }
+.friends h2 { margin-top: 0; }
+.friends p { line-height: 1.5; }
+.friends-form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 1rem 0; }
+.friends-form label { display: flex; flex: 1 1 12rem; flex-direction: column; gap: .4rem; font-weight: 600; }
+.friends-form input { width: 100%; min-width: 0; padding: .65rem; border: 1px solid #bfc4b9; border-radius: .5rem; font: inherit; box-sizing: border-box; }
+.friends-advanced { flex-basis: 100%; }
+.friends-advanced summary { cursor: pointer; }
+.friends-advanced label { margin-top: .75rem; }
+.friends-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.friends-list { margin: 0; padding-left: 1.8rem; }
+.friends-list li { padding: .6rem .2rem; border-bottom: 1px solid #eee; }
+.friends-list .friend-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.friends-list .friend-score { margin-left: auto; font-weight: 700; }
+.friends-list button { margin-left: .4rem; }

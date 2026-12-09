@@ -1,0 +1,26 @@
+.timeline-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+.timeline-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.timeline-heading h2 { font-size: 1rem; }
+.timeline-heading p, .timeline-note, .timeline-summary { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+.timeline-heading p { margin-top: 4px; }
+.timeline-day { display: flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 650; }
+.timeline-day input { max-width: 145px; border: 1px solid var(--border); border-radius: 7px; padding: 6px; background: white; color: var(--dark); }
+.timeline-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 18px; color: var(--muted); font-size: .73rem; }
+.timeline-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.timeline-swatch.productive { background: #348a43; }
+.timeline-swatch.unproductive { background: #bb4a42; }
+.timeline-swatch.neutral { background: #e6e8e2; }
+.timeline-note { margin-top: 8px; }
+.timeline-graph { margin-top: 13px; }
+.timeline-bar { position: relative; height: 26px; overflow: hidden; background: #e6e8e2; border-radius: 5px; }
+.timeline-segment { position: absolute; top: 0; height: 100%; min-width: 1px; }
+.timeline-segment.productive { background: hsl(130 45% calc(70% - var(--tier) * 6%)); }
+.timeline-segment.unproductive { background: hsl(5 65% calc(77% - var(--tier) * 6%)); }
+.timeline-axis { position: relative; height: 1.25em; margin-top: 5px; color: var(--muted); font-size: .65rem; }
+.timeline-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.timeline-axis .start { transform: none; }
+.timeline-axis .end { transform: translateX(-100%); }
+.timeline-summary { margin-top: 12px; }
+.timeline-details { margin-top: 12px; color: var(--muted); font-size: .78rem; }
+.timeline-details summary { cursor: pointer; color: var(--dark); font-weight: 650; }
+.timeline-intervals { max-height: 160px; overflow-y: auto; padding-left: 20px; line-height: 1.6; }

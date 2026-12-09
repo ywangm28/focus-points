@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ed">
+  <title>Focus Points</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="achievements.css">
+  <link rel="stylesheet" href="leaderboard.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <img src="icons/48.png" alt="" width="37" height="37">
+        <h1>Focus Points</h1>
+      </div>
+      <a class="button primary" id="download" href="focus-points.zip" download hidden>Download for Chrome <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <nav class="page-nav" aria-label="Focus Points views">
+      <button class="view-button" type="button" data-view="home" aria-pressed="true">Home</button>
+      <button class="view-button" type="button" data-view="activity" aria-pressed="false">Daily activity</button>
+      <button class="view-button" type="button" data-view="achievements" aria-pressed="false">Achievements</button>
+      <button class="view-button" type="button" data-view="leaderboard" aria-pressed="false">Friends</button>
+    </nav>
+    <main class="dashboard" id="home-view">
+      <div class="score-column">
+        <section class="balance" aria-labelledby="balance-label">
+          <div class="balance-top">
+            <h2 id="balance-label">All-time score</h2>
+            <span class="status" id="status" data-status="paused"><span class="mascot" aria-hidden="true"><span class="mascot-mouth"></span></span><span id="status-label">Paused</span></span>
+          </div>
+          <div class="balance-totals">
+            <div class="total"><span id="score">0</span><span class="points-unit">pts</span></div>
+            <dl class="today">
+              <dt>Today</dt>
+              <dd><span id="today-score">0</span><span class="points-unit">pts</span></dd>
+            </dl>
+          </div>
+          <p id="status-detail">Open a site from your rules to start scoring.</p>
+        </section>
+
+        <section class="session" aria-labelledby="session-label">
+          <div class="session-heading">
+            <h2 id="session-label">Current site</h2>
+            <p id="current-domain">—</p>
+          </div>
+          <dl class="session-stats">
+            <div><dt>Productive streak</dt><dd id="streak">0:00.0</dd></div>
+            <div><dt>Rate</dt><dd><span id="rate">0</span> <span class="rate-unit">pts/s</span></dd></div>
+          </dl>
+          <div id="multiplier-progress" class="multiplier-progress" hidden>
+            <div class="progress-heading">
+              <label for="progress" id="progress-label">Multiplier</label>
+              <span id="progress-detail"></span>
+            </div>
+            <progress id="progress" value="0" max="1"></progress>
+          </div>
+          <div class="override-controls">
+            <button class="button" id="override-site" type="button" disabled>Switch this site for 1 hour</button>
+            <p id="override-help">Choose a productive or unproductive website to switch it temporarily.</p>
+            <ul class="override-list" id="override-list" aria-label="Temporarily switched websites"></ul>
+            <p class="error" id="override-error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="power-up" aria-labelledby="power-up-heading">
+          <div class="power-up-heading"><div><h2 id="power-up-heading">Double points</h2><p>Earn one power-up for every 100,000 points gained.</p></div><span class="power-up-count"><span id="power-up-count">0</span> available</span></div>
+          <p id="power-up-detail">Double points earned and lost for one hour, up to the 8× cap.</p>
+          <div class="power-up-actions"><button class="button primary" id="use-power-up" type="button" disabled>Use power-up</button><span id="power-up-progress"></span></div>
+          <p class="error" id="power-up-error" role="alert" hidden></p>
+        </section>
+
+        <details class="history" id="score-history">
+          <summary>Score history</summary>
+          <div class="history-body">
+            <p id="history-message">Scores from previous days will appear here.</p>
+            <ul class="history-list" id="history-list" aria-label="Previous days" tabindex="0" hidden></ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="settings-column">
+        <section id="preview-controls" class="preview-controls" aria-labelledby="preview-label" hidden>
+          <div>
+            <h2 id="preview-label">Try a session</h2>
+            <p>Pick a site to simulate a foreground tab. Past scores are examples.</p>
+          </div>
+          <label class="sr-only" for="preview-site">Site to simulate</label>
+          <select id="preview-site">
+            <option value="">Paused</option>
+          </select>
+        </section>
+
+        <section class="scoring-settings" aria-labelledby="scoring-settings-label">
+          <h2 id="scoring-settings-label">Scoring settings</h2>
+          <p>Points earned or lost per second double at each interval, up to 8× including power-ups.</p>
+          <form id="settings-form">
+            <label for="doubling-seconds">Double the rate every</label>
+            <div class="settings-input">
+              <input id="doubling-seconds" type="number" min="1" step="1" value="1800" required aria-describedby="settings-help">
+              <span>seconds</span>
+              <button class="button primary" id="save-settings" type="submit">Save</button>
+            </div>
+            <p id="settings-help">Applies to all productive and unproductive sites.</p>
+            <p class="error" id="settings-error" role="alert" hidden></p>
+            <p class="settings-saved" id="settings-saved" role="status" hidden>Settings saved.</p>
+          </form>
+        </section>
+
+        <section class="rules" aria-labelledby="rules-label">
+          <header class="rules-header">
+            <h2 id="rules-label">Site rules</h2>
+            <button class="button primary" id="add-site" type="button"><span aria-hidden="true">+</span> Add site</button>
+          </header>
+          <p class="rules-intro">Set which sites earn or lose points while they’re in front.</p>
+          <div class="empty-rules" id="empty-rules">
+            <p>Add your first site to start scoring.</p>
+          </div>
+          <ul class="rule-list" id="rule-list"></ul>
+          <details class="install" id="install" hidden>
+            <summary>Install or update the Chrome extension</summary>
+            <ol>
+              <li>Download and unzip Focus Points.</li>
+              <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+              <li>Click <strong>Load unpacked</strong> and select the unzipped <strong>focus-points</strong> folder.</li>
+              <li>Open Focus Points from Chrome’s toolbar to see your score beside the active tab.</li>
+            </ol>
+            <p><strong>Already installed?</strong> Download and unzip the new version. Copy the files inside its <strong>focus-points</strong> folder into your original extension folder, replacing matching files. Then click <strong>Reload</strong> on the existing Focus Points card in <code>chrome://extensions</code>.</p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <main id="activity-view" hidden><section id="timeline-view"></section></main>
+    <main id="achievements-view" hidden></main>
+    <main id="leaderboard-view" hidden>
+      <section class="friends">
+        <h2>Friends leaderboard</h2>
+        <p>Compare today’s net points with friends. Each score uses that person’s local day. Scores are self-reported.</p>
+        <p>Joining shares your display name, daily score, and date with the server and your friends. Your websites and browsing history stay on your device.</p>
+        <p id="friends-status" role="status"></p>
+        <p class="error" id="friends-error" role="alert" hidden></p>
+        <form id="friends-setup" class="friends-form" hidden>
+          <label>Display name <input name="name" maxlength="40" required></label>
+          <label>Friend’s invite code (optional) <input name="invite" autocomplete="off"></label>
+          <details class="friends-advanced">
+            <summary>Advanced: use another server</summary>
+            <label>Server URL <input name="url" type="url" placeholder="https://example.com"></label>
+          </details>
+          <button class="button primary" type="submit">Join friends</button>
+        </form>
+        <div id="friends-connected" hidden>
+          <p id="friends-identity"></p>
+          <div class="friends-actions"><button class="button primary" type="button" id="friends-refresh">Refresh</button><button class="button" type="button" id="friends-invite">Create invite</button><button class="button" type="button" id="friends-disconnect">Delete account and disconnect</button></div>
+          <p id="friends-invite-result" hidden></p>
+          <form id="friends-accept" class="friends-form"><label>Friend’s invite code <input name="code" autocomplete="off" required></label><button class="button" type="submit">Add friend</button></form>
+          <h3>Today’s leaderboard</h3>
+          <ol class="friends-list" id="friends-list"></ol>
+        </div>
+      </section>
+    </main>
+    <p class="error page-error" id="page-error" role="alert" hidden></p>
+  </div>
+
+  <dialog class="rule-dialog" id="override-dialog" aria-labelledby="override-dialog-title" aria-describedby="override-dialog-detail">
+    <div class="dialog-header"><h2 id="override-dialog-title">Are you sure? 🧐</h2></div>
+    <p class="override-dialog-detail" id="override-dialog-detail"></p>
+    <p class="error" id="override-dialog-error" role="alert" hidden></p>
+    <footer class="dialog-actions">
+      <button class="button" id="cancel-override" type="button">Cancel</button>
+      <button class="button primary" id="confirm-override" type="button">Switch for 1 hour</button>
+    </footer>
+  </dialog>
+
+  <dialog class="rule-dialog" id="rule-dialog" aria-labelledby="dialog-title">
+    <form id="rule-form">
+      <header class="dialog-header">
+        <h2 id="dialog-title">Add site</h2>
+        <button type="button" class="button close-dialog" id="close-dialog" aria-label="Close">×</button>
+      </header>
+      <div class="field">
+        <label for="domain">Website</label>
+        <input id="domain" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" required aria-describedby="domain-help">
+        <p class="field-help" id="domain-help">Paste a domain or URL. The rule covers the domain and its subdomains.</p>
+      </div>
+      <div class="field">
+        <label for="kind">Scoring</label>
+        <select id="kind">
+          <option value="productive">Productive</option>
+          <option value="unproductive">Unproductive</option>
+        </select>
+      </div>
+      <p class="error" id="form-error" role="alert" hidden></p>
+      <footer class="dialog-actions">
+        <button class="button remove-button" id="remove-site" type="button" hidden>Remove site</button>
+        <button class="button primary" id="save-site" type="submit">Save site</button>
+      </footer>
+    </form>
+  </dialog>
+  <script type="module" src="panel.js"></script>
+  <script type="module" src="leaderboard-view.js"></script>
+</body>
+</html>
